@@ -3,37 +3,38 @@
 import { products } from './products.js';
 
 
-// 3. Функция для отображения карточек
+// 3. Отображение карточек через template
 
 function renderCards(productsToRender) {
   const cardsContainer = document.querySelector('.cards');
+  const cardTemplate = document.querySelector('#card-template');
 
-  cardsContainer.innerHTML = productsToRender.map(function (product) {
-    return `
-      <li class="card">
-        <img class="card-image" src="${product.image}" alt="${product.name}">
+  cardsContainer.innerHTML = '';
 
-        <span class="card-tag">${product.skinType}</span>
+  productsToRender.forEach(function (product) {
+    const card = cardTemplate.content.cloneNode(true);
 
-        <h2 class="card-title">${product.name}</h2>
+    const image = card.querySelector('.card-image');
+    image.src = product.image;
+    image.alt = product.name;
 
-        <p class="card-text">${product.description}</p>
+    card.querySelector('.card-tag').textContent = product.skinType;
+    card.querySelector('.card-title').textContent = product.name;
+    card.querySelector('.card-text').textContent = product.description;
 
-        <span class="card-subtitle">Состав:</span>
+    const ingredientsList = card.querySelector('.ingredients');
 
-        <ul class="ingredients">
-          ${product.ingredients.map(function (ingredient) {
-            return `<li>${ingredient}</li>`;
-          }).join('')}
-        </ul>
+    product.ingredients.forEach(function (ingredient) {
+      const ingredientItem = document.createElement('li');
+      ingredientItem.textContent = ingredient;
+      ingredientsList.append(ingredientItem);
+    });
 
-        <div class="price">
-          <b>Цена</b>
-          <span>${product.price.toLocaleString('ru-RU')} ₽</span>
-        </div>
-      </li>
-    `;
-  }).join('');
+    card.querySelector('.price span').textContent =
+      product.price.toLocaleString('ru-RU') + ' ₽';
+
+    cardsContainer.append(card);
+  });
 }
 
 
@@ -75,4 +76,3 @@ function getCardsCount() {
 const cardsCount = getCardsCount();
 
 renderCards(products.slice(0, cardsCount));
- 
