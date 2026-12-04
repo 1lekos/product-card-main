@@ -13,12 +13,16 @@
   <script src="homework-8.js" defer></script>
   <script type="module" src="homework-9.js"></script>
   <script type="module" src="homework-10.js"></script>
+  <script type="module" src="homework-11.js"></script>
 </head>
 
 <body>
   <h1 class="title">Выбери свой продукт</h1>
+  <button class="registration-button" type="button">
+  Регистрация
+</button>
 
-  <ul class="cards"></ul>
+  <ul class="cards" id="catalog"></ul>
 
   <template id="card-template">
   <li class="card">
@@ -40,6 +44,112 @@
     </div>
   </li>
 </template>
+<footer class="site-footer">
+  <div class="footer-content">
+
+    <div class="footer-info">
+      <h2>Diamaint</h2>
+      <p>Косметика для ухода за вашей кожей</p>
+    </div>
+
+    <nav class="footer-nav">
+      <h3>Навигация</h3>
+      <a href="#catalog">Каталог</a>
+      <a href="#subscription">Подписка</a>
+    </nav>
+
+    <form class="subscribe-form" id="subscription">
+      <h3>Подпишитесь на рассылку</h3>
+
+      <label for="subscribe-email">Электронная почта</label>
+
+      <input
+        type="email"
+        id="subscribe-email"
+        name="email"
+        placeholder="Введите ваш email"
+        required
+      >
+
+      <button type="submit">Подписаться</button>
+    </form>
+
+  </div>
+</footer>
+<div class="overlay"></div>
+
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+  <button class="modal-close" type="button" aria-label="Закрыть">
+    &times;
+  </button>
+
+  <h2 id="modal-title">Регистрация</h2>
+
+  <form class="registration-form" novalidate>
+
+    <label for="first-name">Имя</label>
+    <input
+      type="text"
+      id="first-name"
+      name="firstName"
+      placeholder="Введите имя"
+      minlength="2"
+      required
+    >
+
+    <label for="last-name">Фамилия</label>
+    <input
+      type="text"
+      id="last-name"
+      name="lastName"
+      placeholder="Введите фамилию"
+      minlength="2"
+      required
+    >
+
+    <label for="birth-date">Дата рождения</label>
+    <input
+      type="date"
+      id="birth-date"
+      name="birthDate"
+      required
+    >
+
+    <label for="login">Логин</label>
+    <input
+      type="text"
+      id="login"
+      name="login"
+      placeholder="Введите логин"
+      pattern="[A-Za-z0-9_]{3,20}"
+      required
+    >
+
+    <label for="password">Пароль</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      placeholder="Минимум 8 символов"
+      minlength="8"
+      required
+    >
+
+    <label for="repeat-password">Повторите пароль</label>
+    <input
+      type="password"
+      id="repeat-password"
+      name="repeatPassword"
+      placeholder="Повторите пароль"
+      minlength="8"
+      required
+    >
+
+    <button type="submit">Зарегистрироваться</button>
+
+  </form>
+</div>
 </body>
 
 </html>
