@@ -9,122 +9,147 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <script src="homework-8.js" defer></script>
+  <script type="module" src="homework-9.js"></script>
+  <script type="module" src="homework-10.js"></script>
+  <script type="module" src="homework-11.js"></script>
 </head>
 
 <body>
   <h1 class="title">Выбери свой продукт</h1>
+  <button class="registration-button" type="button">
+  Регистрация
+</button>
 
-  <ul class="cards">
-    <li class="card">
-      <img class="card-image" src="images/photo-1.jpg" alt="Увлажняющий мусс">
-      <span class="card-tag">для нормальной кожи</span>
-      <h2 class="card-title">Увлажняющий мусс</h2>
-      <p class="card-text">
-        Глубоко увлажняют кожу лица, оставляя её мягкой и гладкой.
-      </p>
+  <ul class="cards" id="catalog"></ul>
 
-      <span class="card-subtitle">Соста в:</span>
+  <template id="card-template">
+  <li class="card">
+    <img class="card-image" src="" alt="">
 
-      <ul class="ingredients">
-        <li>активные натуральные комплексы</li>
-        <li>витамины С, А, РР, В и Е</li>
-        <li>солнцезащитные компоненты</li>
-      </ul>
+    <span class="card-tag"></span>
 
-      <div class="price">
-        <b>Цена</b>
-        <span>2 750 ₽</span>
-      </div>
-    </li>
+    <h2 class="card-title"></h2>
 
-    <li class="card">
-      <img class="card-image" src="images/photo-2.jpg" alt="Увлажняющая маска">
-      <span class="card-tag">для нормальной кожи</span>
-      <h2 class="card-title">Увлажняющая маска</h2>
-      <p class="card-text">
-        Способствует удерживанию влаги в верхних слоях кожи.
-      </p>
+    <p class="card-text"></p>
 
-      <span class="card-subtitle">Состав:</span>
+    <span class="card-subtitle">Состав:</span>
 
-      <ul class="ingredients">
-        <li>воски</li>
-        <li>минералы</li>
-        <li>масла</li>
-      </ul>
+    <ul class="ingredients"></ul>
 
-      <div class="price">
-        <b>Цена</b>
-        <span>3 500 ₽</span>
-      </div>
-    </li>
+    <div class="price">
+      <b>Цена</b>
+      <span></span>
+    </div>
+  </li>
+</template>
+<footer class="site-footer">
+  <div class="footer-content">
 
-    <li class="card">
-      <img class="card-image" src="images/photo-3.jpg" alt="Гель для умывания">
-      <span class="card-tag">для нормальной кожи</span>
-      <h2 class="card-title">Гель для умывания</h2>
-      <p class="card-text">
-        Интенсивно очищает, не повреждает защитный барьер кожи.
-      </p>
+    <div class="footer-info">
+      <h2>Diamaint</h2>
+      <p>Косметика для ухода за вашей кожей</p>
+    </div>
 
-      <span class="card-subtitle">Состав:</span>
+    <nav class="footer-nav">
+      <h3>Навигация</h3>
+      <a href="#catalog">Каталог</a>
+      <a href="#subscription">Подписка</a>
+    </nav>
 
-      <ul class="ingredients">
-        <li>минералы</li>
-        <li>витамины С, А, РР, В и Е</li>
-        <li>солнцезащитные компоненты</li>
-      </ul>
+    <form class="subscribe-form" id="subscription">
+      <h3>Подпишитесь на рассылку</h3>
 
-      <div class="price">
-        <b>Цена</b>
-        <span>1 650 ₽</span>
-      </div>
-    </li>
+      <label for="subscribe-email">Электронная почта</label>
 
-    <li class="card">
-      <img class="card-image" src="images/photo-4.jpg" alt="Подарочный набор №1">
-      <span class="card-tag">для нормальной кожи</span>
-      <h2 class="card-title">Подарочный набор №1</h2>
-      <p class="card-text">
-        Набор, состоящий из увлажняющего крема и маски.
-      </p>
+      <input
+        type="email"
+        id="subscribe-email"
+        name="email"
+        placeholder="Введите ваш email"
+        required
+      >
 
-      <span class="card-subtitle">Состав:</span>
+      <button type="submit">Подписаться</button>
+    </form>
 
-      <ul class="ingredients">
-        <li>воски</li>
-        <li>минералы</li>
-        <li>масла</li>
-      </ul>
+  </div>
+</footer>
+<div class="overlay"></div>
 
-      <div class="price">
-        <b>Цена</b>
-        <span>4 750 ₽</span>
-      </div>
-    </li>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
 
-    <li class="card">
-      <img class="card-image" src="images/photo-5.jpg" alt="Подарочный набор №5">
-      <span class="card-tag">для нормальной кожи</span>
-      <h2 class="card-title">Подарочный набор №5</h2>
-      <p class="card-text">
-        Весь набор средств Invisible symphony: крем, маска, мусс и гель для умывания.
-      </p>
+  <button class="modal-close" type="button" aria-label="Закрыть">
+    &times;
+  </button>
 
-      <span class="card-subtitle">Состав:</span>
+  <h2 id="modal-title">Регистрация</h2>
 
-      <ul class="ingredients">
-        <li>воски</li>
-        <li>минералы</li>
-        <li>масла</li>
-      </ul>
+  <form class="registration-form" novalidate>
 
-      <div class="price">
-        <b>Цена</b>
-        <span>7 520 ₽</span>
-      </div>
-    </li>
-  </ul>
+    <label for="first-name">Имя</label>
+    <input
+      type="text"
+      id="first-name"
+      name="firstName"
+      placeholder="Введите имя"
+      minlength="2"
+      required
+    >
+
+    <label for="last-name">Фамилия</label>
+    <input
+      type="text"
+      id="last-name"
+      name="lastName"
+      placeholder="Введите фамилию"
+      minlength="2"
+      required
+    >
+
+    <label for="birth-date">Дата рождения</label>
+    <input
+      type="date"
+      id="birth-date"
+      name="birthDate"
+      required
+    >
+
+    <label for="login">Логин</label>
+    <input
+      type="text"
+      id="login"
+      name="login"
+      placeholder="Введите логин"
+      pattern="[A-Za-z0-9_]{3,20}"
+      required
+    >
+
+    <label for="password">Пароль</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      placeholder="Минимум 8 символов"
+      minlength="8"
+      required
+    >
+
+    <label for="repeat-password">Повторите пароль</label>
+    <input
+      type="password"
+      id="repeat-password"
+      name="repeatPassword"
+      placeholder="Повторите пароль"
+      minlength="8"
+      required
+    >
+
+    <button type="submit">Зарегистрироваться</button>
+
+  </form>
+</div>
 </body>
 
 </html>
