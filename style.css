@@ -4,7 +4,7 @@
 
 body {
   margin: 0;
-  padding: 80px 0;
+  padding: 80px 0 0;
   font-family: "Montserrat", "Arial", sans-serif;
   font-size: 13px;
   line-height: 18px;
@@ -113,67 +113,253 @@ body {
 /* 3. Футер */
 
 .site-footer {
-  background-color: #f0eef5;
-  color: #514d73;
-  padding: 40px;
   margin-top: 60px;
+  padding: 70px 70px 24px;
+
+  background-color: #3a3a3a;
+  color: #ffffff;
 }
 
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
+.site-footer__container {
+  display: grid;
+  grid-template-columns: 1fr 400px 1fr;
+  align-items: start;
   gap: 30px;
-  max-width: 1200px;
+
+  max-width: 1300px;
   margin: 0 auto;
 }
 
-.footer-nav {
+.site-footer__title {
+  margin: 0 0 20px;
+
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.site-footer__description {
+  margin: 0 0 35px;
+
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #e0e0e0;
+}
+
+.site-footer__socials {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  gap: 25px;
 }
 
-.footer-nav a {
-  color: #514d73;
-  text-decoration: none;
+.site-footer__social-link {
+  display: flex;
+  align-items: center;
+
+  transition: opacity 0.3s ease;
 }
 
-.footer-nav a:hover {
-  text-decoration: underline;
+.site-footer__social-link:hover {
+  opacity: 0.7;
 }
+
+/* Форма подписки */
 
 .subscribe-form {
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  width: 100%;
+  max-width: 400px;
 }
 
-.subscribe-form input,
-.registration-form input {
-  padding: 12px;
-  border: 1px solid #ccc9d8;
-  border-radius: 5px;
-  font: inherit;
-  box-sizing: border-box;
+.subscribe-form__label {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 25px;
+  text-align: center;
+  color: #ffffff;
 }
 
-.subscribe-form button,
-.registration-button,
-.registration-form button {
-  background-color: #514d73;
-  color: white;
-  padding: 12px 20px;
+.subscribe-form__container {
+  display: flex;
+  align-items: center;
+
+  min-height: 50px;
+
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.subscribe-form__input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 10px 15px 30px;
+
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  color: #333333;
+
+  background-color: transparent;
   border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font: inherit;
+  outline: none;
 }
 
-.subscribe-form button:hover,
-.registration-button:hover,
-.registration-form button:hover {
-  background-color: #403c60;
+.subscribe-form__input::placeholder {
+  color: #515151;
+}
+
+.subscribe-form__container:focus-within {
+  outline: 2px solid #a5a3b9;
+  outline-offset: 3px;
+}
+
+.subscribe-form__button {
+  padding: 0 14px 0 18px;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 16px;
+  color: #333333;
+
+  background-color: transparent;
+  border: none;
+  border-left: 1px solid #333333;
+
+  cursor: pointer;
+
+  transition: color 0.3s ease;
+}
+
+.subscribe-form__button:hover {
+  color: #837aa9;
+}
+
+/* Навигация */
+
+.site-footer__nav {
+  justify-self: end;
+}
+
+.site-footer__nav-title {
+  margin: 0 0 20px;
+
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #ffffff;
+}
+
+.site-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.site-footer__link {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #e0e0e0;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.site-footer__link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Авторские права */
+
+.site-footer__copyright {
+  margin: 130px 0 0;
+
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+  color: #e0e0e0;
+}
+
+.site-footer__copyright::before {
+  content: "";
+  display: block;
+
+  width: 55px;
+  height: 1px;
+  margin: 0 auto 25px;
+
+  background-color: #bdbdbd;
+}
+
+/* Адаптив футера */
+
+@media (max-width: 1100px) {
+  .site-footer {
+    padding: 50px 35px 24px;
+  }
+
+  .site-footer__container {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .subscribe-form {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+
+  .site-footer__copyright {
+    margin-top: 70px;
+  }
+}
+
+@media (max-width: 650px) {
+  .site-footer {
+    padding: 40px 20px 24px;
+  }
+
+  .site-footer__container {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 35px;
+
+    text-align: center;
+  }
+
+  .site-footer__socials {
+    justify-content: center;
+  }
+
+  .site-footer__nav {
+    justify-self: center;
+  }
+
+  .subscribe-form__input {
+    padding-left: 15px;
+  }
+
+  .subscribe-form__button {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .site-footer__copyright {
+    margin-top: 50px;
+    font-size: 12px;
+  }
 }
 
 /* 5. Модальное окно */
@@ -181,6 +367,27 @@ body {
 .registration-button {
   display: block;
   margin: 20px auto;
+  padding: 12px 25px;
+
+  font-family: inherit;
+  font-size: 15px;
+  color: #ffffff;
+
+  background-color: #515076;
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.registration-button:hover {
+  background-color: #403c60;
+}
+
+.registration-button:focus-visible {
+  outline: 2px solid #515076;
+  outline-offset: 3px;
 }
 
 .overlay {
@@ -239,8 +446,48 @@ body {
   gap: 8px;
 }
 
+.registration-form input {
+  padding: 12px;
+
+  font: inherit;
+  color: #515076;
+  -webkit-text-fill-color: #515076;
+  caret-color: #515076;
+
+  background-color: #ffffff;
+  border: 1px solid #ccc9d8;
+  border-radius: 5px;
+
+  box-sizing: border-box;
+}
+
+.registration-form input::placeholder {
+  color: #a5a3b9;
+  -webkit-text-fill-color: #a5a3b9;
+}
+
+.registration-form input:focus {
+  outline: 2px solid #515076;
+  outline-offset: 2px;
+}
+
 .registration-form button {
   margin-top: 15px;
+  padding: 12px 20px;
+
+  font: inherit;
+  color: #ffffff;
+
+  background-color: #515076;
+  border: none;
+  border-radius: 5px;
+
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.registration-form button:hover {
+  background-color: #403c60;
 }
 
 .modal-open {
