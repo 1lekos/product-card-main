@@ -5,11 +5,10 @@ const subscribeForm = document.querySelector('.subscribe-form');
 subscribeForm.addEventListener('submit', function (event) {
   event.preventDefault();
 
-  const email = document.querySelector('#subscribe-email').value;
+  const formData = new FormData(subscribeForm);
+  const subscription = Object.fromEntries(formData);
 
-  console.log({
-    email: email
-  });
+  console.log(subscription);
 
   subscribeForm.reset();
 });
@@ -79,39 +78,38 @@ let user;
 registrationForm.addEventListener('submit', function (event) {
   event.preventDefault();
 
-  const firstName = document.querySelector('#first-name').value.trim();
-  const lastName = document.querySelector('#last-name').value.trim();
-  const birthDate = birthDateInput.value;
-  const login = document.querySelector('#login').value;
-  const password = document.querySelector('#password').value;
-  const repeatPassword = document.querySelector('#repeat-password').value;
+  const formData = new FormData(registrationForm);
+  const formValues = Object.fromEntries(formData);
 
-  if (!registrationForm.checkValidity() ||
-      firstName.length < 2 ||
-      lastName.length < 2) {
+  formValues.firstName = formValues.firstName.trim();
+  formValues.lastName = formValues.lastName.trim();
+
+  if (
+    !registrationForm.checkValidity() ||
+    formValues.firstName.length < 2 ||
+    formValues.lastName.length < 2
+  ) {
     alert('Регистрация отклонена. Проверьте правильность заполнения полей.');
     registrationForm.reportValidity();
     return;
   }
 
-  if (password !== repeatPassword) {
+  if (formValues.password !== formValues.repeatPassword) {
     alert('Регистрация отклонена. Пароли не совпадают.');
     return;
   }
 
   user = {
-    firstName: firstName,
-    lastName: lastName,
-    birthDate: birthDate,
-    login: login,
-    password: password,
-    repeatPassword: repeatPassword,
+    firstName: formValues.firstName,
+    lastName: formValues.lastName,
+    birthDate: formValues.birthDate,
+    login: formValues.login,
     createdOn: new Date()
   };
 
   console.log(user);
 
   registrationForm.reset();
-
   closeModal();
 });
+
