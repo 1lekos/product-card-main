@@ -17,33 +17,38 @@
 </head>
 
 <body>
-  <h1 class="title">Выбери свой продукт</h1>
-  <button class="registration-button" type="button">
-  Регистрация
-</button>
+  <main>
+    <section class="products">
+      <h1 class="products__title">Выбери свой продукт</h1>
+      <button class="registration-button" type="button">Регистрация</button>
 
-  <ul class="cards" id="catalog"></ul>
+      <ul class="products__list" id="catalog"></ul>
 
-  <template id="card-template">
-  <li class="card">
-    <img class="card-image" src="" alt="">
+      <template id="card-template">
+        <li class="product-card">
+          <img class="product-card__image" alt="">
+          <span class="product-card__tag"></span>
+          <h2 class="product-card__title"></h2>
+          <p class="product-card__text"></p>
+          <span class="product-card__subtitle">Состав:</span>
+          <ul class="product-card__ingredients"></ul>
 
-    <span class="card-tag"></span>
+          <div class="product-card__footer">
+            <div class="product-card__price">
+              <b class="product-card__price-label">Цена</b>
+              <span class="product-card__price-value"></span>
+            </div>
 
-    <h2 class="card-title"></h2>
+            <button class="button product-card__button" type="button">
+              <img class="button__icon" src="Images/icon.svg" alt="" width="12" height="12">
+              <span class="button__text">Купить</span>
+            </button>
+          </div>
+        </li>
+      </template>
+    </section>
+  </main>
 
-    <p class="card-text"></p>
-
-    <span class="card-subtitle">Состав:</span>
-
-    <ul class="ingredients"></ul>
-
-    <div class="price">
-      <b>Цена</b>
-      <span></span>
-    </div>
-  </li>
-</template>
 <footer class="site-footer">
   <div class="footer-content">
 

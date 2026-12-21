@@ -22,7 +22,7 @@ const overlay = document.querySelector('.overlay');
 const modalClose = document.querySelector('.modal-close');
 
 const backgroundElements = document.querySelectorAll(
-  '.registration-button, .cards, .site-footer'
+  'main, .site-footer'
 );
 
 function openModal() {
@@ -104,8 +104,6 @@ registrationForm.addEventListener('submit', function (event) {
     lastName: lastName,
     birthDate: birthDate,
     login: login,
-    password: password,
-    repeatPassword: repeatPassword,
     createdOn: new Date()
   };
 

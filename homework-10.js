@@ -1,4 +1,3 @@
-
 // Импорт массива товаров
 import { products } from './products.js';
 
@@ -6,7 +5,7 @@ import { products } from './products.js';
 // 3. Отображение карточек через template
 
 function renderCards(productsToRender) {
-  const cardsContainer = document.querySelector('.cards');
+  const cardsContainer = document.querySelector('.products__list');
   const cardTemplate = document.querySelector('#card-template');
 
   cardsContainer.innerHTML = '';
@@ -14,15 +13,15 @@ function renderCards(productsToRender) {
   productsToRender.forEach(function (product) {
     const card = cardTemplate.content.cloneNode(true);
 
-    const image = card.querySelector('.card-image');
+    const image = card.querySelector('.product-card__image');
     image.src = product.image;
     image.alt = product.name;
 
-    card.querySelector('.card-tag').textContent = product.skinType;
-    card.querySelector('.card-title').textContent = product.name;
-    card.querySelector('.card-text').textContent = product.description;
+    card.querySelector('.product-card__tag').textContent = product.skinType;
+    card.querySelector('.product-card__title').textContent = product.name;
+    card.querySelector('.product-card__text').textContent = product.description;
 
-    const ingredientsList = card.querySelector('.ingredients');
+    const ingredientsList = card.querySelector('.product-card__ingredients');
 
     product.ingredients.forEach(function (ingredient) {
       const ingredientItem = document.createElement('li');
@@ -30,7 +29,7 @@ function renderCards(productsToRender) {
       ingredientsList.append(ingredientItem);
     });
 
-    card.querySelector('.price span').textContent =
+    card.querySelector('.product-card__price-value').textContent =
       product.price.toLocaleString('ru-RU') + ' ₽';
 
     cardsContainer.append(card);
