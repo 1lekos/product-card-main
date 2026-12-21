@@ -28,6 +28,21 @@ body {
   text-align: center;
 }
 
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+
+  max-width: 1110px;
+  margin: 0 auto 45px;
+  padding: 0 25px;
+}
+
+.controls__button {
+  min-height: 40px;
+}
+
 .products__list {
   display: flex;
   flex-wrap: wrap;
@@ -181,6 +196,18 @@ body {
 .button:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px #5150764d;
+}
+
+.button--alternate {
+  color: #ffffff;
+  background-color: #655988;
+  border-color: #655988;
+}
+
+.button--alternate:hover {
+  color: #ffffff;
+  background-color: #77609a;
+  border-color: #77609a;
 }
 
 @media (max-width: 1100px) {
